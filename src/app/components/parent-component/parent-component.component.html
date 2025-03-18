@@ -1,0 +1,17 @@
+<h2>{{ title }}</h2>
+
+<app-child-component (childEvent)="handleChildEvent($event)">
+    <p>This is projected content from Parent to Child Component!</p>
+    <input type="text" [(ngModel)]="headerContent" placeholder="Edit header content" />
+</app-child-component>
+
+<app-slot-example>
+    <div slot="header">
+        <h3>{{ headerContent }}</h3>
+    </div>
+
+    <div *ngIf="showFooterContent" slot="footer">
+        <p>{{ footerContent }}</p>
+    </div>
+    <button (click)="toggleFooter()">{{ toggleText }}</button>
+</app-slot-example>
